@@ -89,3 +89,16 @@ Keep comments about why, not incident stories. Default code-shape review trigger
 are 800 lines per file and 80 per function; do not grow already oversized units
 or add escape hatches just to pass checks. Carryover baseline exceptions require
 review, not silent rebaselining.
+
+## Contracts
+
+| Path | Caller | Owner |
+| --- | --- | --- |
+| `scripts/performance_audio.py` | Performance Audio app, BTT and shell users | `scripts/performance_audio.py`, `scripts/performance_audio_effects.py` |
+| `scripts/convert_video.py` | Performance Audio app, BTT and shell users | `scripts/convert_video.py`, `scripts/video_export.py` |
+| `scripts/conversion_editor.py` | Performance Audio app and conversion entry points | `scripts/conversion_*.py`, `scripts/editor-session.js` |
+| `scripts/bpm_over_time.py` | Performance Audio app and shell users | `scripts/bpm_over_time.py` |
+| `scripts/rhythm_practice.py` | Performance Audio app and shell users | `scripts/rhythm_practice.py`, `scripts/rhythm_*.js` |
+| `scripts/interval_analysis.py` | Performance Audio app and shell users | `scripts/interval_*.py`, `scripts/interval_*.js` |
+| `scripts/temp_card_printer.py` | BTT and shell users | `scripts/temp_card_printer.py`, `scripts/card_images.py`, `scripts/card_sheet.py` |
+| `scripts/build_performance_audio_app.py` | Documented app build command | `scripts/build_performance_audio_app.py` |
