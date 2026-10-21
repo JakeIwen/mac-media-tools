@@ -62,6 +62,8 @@ and `build/` layout; source modules resolve their runtime paths relative to it.
 - `tests/card_fixtures.py` shares synthetic JPEG/Exif headers and generated image fixtures.
 - `tests/` contains generated-media Python regressions and the pure rhythm-core
   Node tests. Commands are in `README.md`.
+- `run_tests.py` runs all Python, Node and BTT integration suites, stopping on
+  failure. Run `build/bpm-venv/bin/python run_tests.py` before committing.
 
 ## Ownership and safety
 
