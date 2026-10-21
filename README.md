@@ -5,6 +5,54 @@ Rhythm Practice, Interval Analysis and Temp Card Printer tools. Sources stay in
 `scripts/`; the shared Finder app and private runtime data stay in ignored `build/`
 beside it.
 
+## Screenshots
+
+These are captures of the actual browser tools using generated video, click-track
+and melody fixtures. No personal recordings are included. The tempo example
+accelerates from about 90 to 120 BPM; the harmony example is a perfect fifth.
+
+### BPM Over Time
+
+Rolling tempo estimates, synchronized listening, half/double-tempo interpretation
+and downloadable chart/data exports.
+
+![BPM Over Time analyzing a gradually accelerating generated click track](docs/screenshots/bpm-over-time.png)
+
+<details>
+<summary>Conversion, effects, rhythm and interval tools</summary>
+
+### Custom Conversion
+
+Combined video and audio settings, preset comparisons and explicit file review.
+
+![Custom Conversion with video adjustments and audio settings](docs/screenshots/custom-conversion.png)
+
+### Performance Audio
+
+EQ, compression, ambience, reverb and level targets with comparison-preset markers.
+
+![Performance Audio effects and EQ controls](docs/screenshots/performance-audio.png)
+
+### Convert Video
+
+Resolution, container and HDR-to-SDR choices before starting a conversion.
+
+![Convert Video reviewing a generated sample video for SDR MP4 export](docs/screenshots/convert-video.png)
+
+### Rhythm Practice
+
+Editable reference grid, detected attacks, timing deviations and loop controls.
+
+![Rhythm Practice with a generated click track and timing analysis](docs/screenshots/rhythm-practice.png)
+
+### Interval Analysis
+
+Measured interval distribution, aligned pitch contours and stable segments.
+
+![Interval Analysis finding a perfect fifth between generated melodies](docs/screenshots/interval-analysis.png)
+
+</details>
+
 ## Setup
 
 Run from this checkout. The source tools require FFmpeg/ffprobe and Python;
@@ -98,12 +146,7 @@ Tests use generated tiny media fixtures, not personal recordings. They need
 `ffmpeg-full` (or `FFMPEG`/`FFPROBE` set to equivalent executables).
 
 ```sh
-PYTHONPATH=scripts build/bpm-venv/bin/python -B -m unittest discover -s tests
-node --test tests/test_rhythm_core.cjs
-node --test tests/test_interval_ui.cjs
-node --check scripts/interval_analysis.js
-node --check scripts/interval_charts.js
-node --test ~/dev/scripts/macbook/tests/test_tools_menu_item.cjs
+build/bpm-venv/bin/python run_tests.py
 ```
 
 BTT installer tests remain in the scripts repository. The code-shape baseline
