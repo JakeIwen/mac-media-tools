@@ -51,6 +51,9 @@ and `build/` layout; source modules resolve their runtime paths relative to it.
 - `scripts/interval_sessions.py` owns the canonical `IntervalSession` record
   and saved sessions under ignored `build/interval-analysis/sessions/`. These
   are private user recordings with notes and analysis, not disposable caches.
+- `scripts/editor-session.js` owns fragment-token storage and authenticated JSON
+  requests shared by both editor pages; both servers expose it at `/session.js`,
+  and the app builder includes it. Feature-specific DOM builders stay local.
 - `scripts/loopback_session.py` owns the reusable short-lived loopback server
   base: token auth, bounded request bodies, static assets and idle cleanup.
   `interval_analysis.py` supplies the interval routes, CLI and background launch;

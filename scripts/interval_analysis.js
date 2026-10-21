@@ -1,8 +1,6 @@
 "use strict";
-const $ = (id) => document.getElementById(id),
-  token = location.hash.slice(1) || sessionStorage.getItem("editorToken") || "";
-if (token) sessionStorage.setItem("editorToken", token);
-history.replaceState(null, "", location.pathname);
+const $ = (id) => document.getElementById(id);
+const { token, api } = EditorSession;
 const kinds = { reference: "Reference", comparison: "Comparison" },
   takeURLs = new Map(),
   installedTakeSignatures = new Map(),
@@ -10,16 +8,6 @@ const kinds = { reference: "Reference", comparison: "Comparison" },
   mimeChoices = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/webm", "audio/mp4", ""];
 let data = null, active = null, busy = true, closed = false, referenceReady = false;
 
-async function api(path, value) {
-  const response = await fetch(path, {
-    method: value === undefined ? "GET" : "POST",
-    headers: { "X-Editor-Token": token, "Content-Type": "application/json" },
-    body: value === undefined ? undefined : JSON.stringify(value),
-  });
-  const result = await response.json();
-  if (!response.ok) throw Error(result.error || "Request failed");
-  return result;
-}
 async function upload(kind, blob, delay) {
   if (!blob.size) throw Error("No audio was captured. Please record again.");
   if (blob.size > data.limits.bytes) throw Error("Recording exceeds the upload size limit.");

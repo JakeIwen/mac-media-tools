@@ -163,6 +163,7 @@ class EditorHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         assets = {'/': ('conversion_editor.html', 'text/html; charset=utf-8'),
+                  '/session.js': ('editor-session.js', 'text/javascript; charset=utf-8'),
                   '/editor.js': ('conversion_editor.js', 'text/javascript; charset=utf-8'),
                   '/editor.css': ('conversion_editor.css', 'text/css; charset=utf-8')}
         if self.path in assets:

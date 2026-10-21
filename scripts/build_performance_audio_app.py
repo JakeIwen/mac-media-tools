@@ -42,7 +42,7 @@ def main():
     for name in ("card_sheet.py", "card_images.py", "temp_card_printer.py"):
         shutil.copy2(macbook / "scripts" / name, resources)
     for name in ("conversion_settings.py", "conversion_jobs.py", "conversion_editor.py",
-                 "conversion_editor.html", "conversion_editor.css", "conversion_editor.js",
+                 "conversion_editor.html", "conversion_editor.css", "conversion_editor.js", "editor-session.js",
                  "conversion_storage.py", "conversion_worker.py", "media_task_control.py", "media_selection.py",
                  "conversion_reports.py", "media_formats.py", "video_export.py"):
         shutil.copy2(macbook / "scripts" / name, resources)

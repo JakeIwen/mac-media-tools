@@ -137,6 +137,7 @@ const context = vm.createContext({ console, Blob, Event, DOMException, performan
 });
 context.window = context; context.addEventListener = () => {};
 vm.runInContext(fs.readFileSync(root + '/interval_charts.js', 'utf8'), context);
+vm.runInContext(fs.readFileSync(root + '/editor-session.js', 'utf8'), context);
 vm.runInContext(fs.readFileSync(root + '/interval_analysis.js', 'utf8'), context);
 const run = source => vm.runInContext(source, context);
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));

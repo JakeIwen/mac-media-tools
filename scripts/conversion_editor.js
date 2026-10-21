@@ -1,8 +1,6 @@
 "use strict";
-const $ = (id) => document.getElementById(id),
-  token = location.hash.slice(1) || sessionStorage.getItem("editorToken") || "";
-if (token) sessionStorage.setItem("editorToken", token);
-history.replaceState(null, "", location.pathname);
+const $ = (id) => document.getElementById(id);
+const { token, api } = EditorSession;
 let data,
   presets,
   current,
@@ -28,16 +26,6 @@ const labels = {
 };
 const clone = (x) => JSON.parse(JSON.stringify(x)),
   scale = (k) => (k.endsWith("_mix") ? 100 : 1);
-async function api(path, value) {
-  const response = await fetch(path, {
-    method: value === undefined ? "GET" : "POST",
-    headers: { "X-Editor-Token": token, "Content-Type": "application/json" },
-    body: value === undefined ? undefined : JSON.stringify(value),
-  });
-  const result = await response.json();
-  if (!response.ok) throw Error(result.error || "Request failed");
-  return result;
-}
 function text(tag, value) {
   const node = document.createElement(tag);
   node.textContent = value;

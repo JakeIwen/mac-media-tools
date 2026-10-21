@@ -38,6 +38,7 @@ catch(e){if(e.errorNumber!==-128)throw e;}JSON.stringify(path);'''
 class IntervalServer(LoopbackServer):
     assets = {
         '/': ('interval_analysis.html', 'text/html; charset=utf-8'),
+        '/session.js': ('editor-session.js', 'text/javascript; charset=utf-8'),
         '/app.js': ('interval_analysis.js', 'text/javascript; charset=utf-8'),
         '/charts.js': ('interval_charts.js', 'text/javascript; charset=utf-8'),
         '/app.css': ('interval_analysis.css', 'text/css; charset=utf-8'),

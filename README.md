@@ -152,3 +152,8 @@ build/bpm-venv/bin/python run_tests.py
 BTT installer tests remain in the scripts repository. The code-shape baseline
 was carried over from that repository with only these files retained and paths
 adjusted; it was not rebaselined during extraction.
+
+The conversion and interval editor pages share `scripts/editor-session.js` for
+fragment-token storage and authenticated JSON requests. Each editor keeps its own
+rendering, recording and job controls. Both server asset maps and the app bundle
+include that shared browser module.
