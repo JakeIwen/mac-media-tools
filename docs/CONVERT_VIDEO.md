@@ -21,8 +21,7 @@ button. No direct BTT database edits. `--inspect` reports the installed state.
 The agent's sandbox cannot connect to BTT's AppleEvents interface, so installation
 and actual desktop picker behavior must be checked in your Terminal session.
 
-Current installers share `tools_menu_style.py` defaults. The old three-button
-alignment repair was specific to an earlier menu and is retained in Git history.
+The installers share `tools_menu_style.py` defaults.
 
 ## Use
 
@@ -146,5 +145,5 @@ timestamp offsets, silent videos, numbering, and unchanged originals:
 
 ```sh
 PYTHONPATH=scripts python3 -m unittest discover -s tests -p test_convert_video.py -v
-node --test ~/dev/scripts/macbook/tests/test_convert_video_menu.cjs
+node --test ~/dev/scripts/macbook/tests/test_tools_menu_item.cjs
 ```

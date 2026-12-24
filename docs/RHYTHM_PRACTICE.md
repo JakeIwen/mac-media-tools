@@ -11,7 +11,7 @@ Install the BTT item after building the shared app:
 /usr/bin/python3 ~/dev/scripts/macbook/bettertouchtool/install_rhythm_menu.py --apply
 ```
 
-The installer uses a new stable UUID, verifies a private full Media backup, appends
+The installer uses a stable UUID, verifies a private full Media backup, appends
 only its own Tools item, and preserves siblings and order. Reruns are idempotent.
 It matches the live BPM Over Time item's font and height (or the parent Tools
 button if BPM is absent), including adequate label width and visibility flags.
@@ -66,7 +66,7 @@ to an editable 120 BPM reference with no candidate attacks.
 
 ```sh
 PYTHONPATH=scripts build/bpm-venv/bin/python -m unittest discover -s tests -p test_rhythm_practice.py -v
-node --test tests/test_rhythm_core.cjs ~/dev/scripts/macbook/tests/test_rhythm_menu.cjs
+node --test tests/test_rhythm_core.cjs ~/dev/scripts/macbook/tests/test_tools_menu_item.cjs
 ```
 
 Sessions validate source/duration, finite settings, unique event IDs and bounds.

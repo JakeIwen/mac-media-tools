@@ -4,6 +4,9 @@ Temp Card Printer turns card images into a printable PDF at ID-1 size (85.60 ×
 53.98 mm). It lays out one or more copies on letter or A4 paper with optional cut
 marks. Processing stays on this Mac, and the original images are unchanged.
 
+It takes card photos/scans in JPEG, PNG, HEIC and other macOS image formats. No
+Python image packages or scientific venv are needed; intake uses macOS `sips`.
+
 ## Install
 
 Complete the [repository setup](../README.md#setup). The builder never overwrites
@@ -47,6 +50,9 @@ not restart BTT or execute a hovered action. It requires `--apply`.
 Without a Finder selection, the tool opens a file picker. Cancelling the picker
 exits without creating a PDF.
 
+Check the crop before printing: this is not document detection or perspective
+correction.
+
 ## CLI
 
 Run from the repository root:
@@ -55,32 +61,35 @@ Run from the repository root:
 /opt/homebrew/bin/python3 scripts/temp_card_printer.py front.heic back.heic
 /opt/homebrew/bin/python3 scripts/temp_card_printer.py front.heic back.heic --page a4
 /opt/homebrew/bin/python3 scripts/temp_card_printer.py front.heic back.heic --copies 2
+/opt/homebrew/bin/python3 scripts/temp_card_printer.py --finder
+/opt/homebrew/bin/python3 scripts/temp_card_printer.py front.jpg back.png --no-open
 ```
 
-Use `--output PATH` to choose the PDF path, `--no-cut-marks` to omit the marks,
-`--scale X` to adjust card size deliberately, `--no-open` to leave Preview
-closed, and `--json` for machine-readable output. `--finder` reads the current
-Finder selection.
+Without paths or `--finder`, a file picker opens. `--finder` reads the current
+Finder selection. Use `--output PATH` to choose the PDF path (it must end in
+`.pdf`), `--page a4`, `--copies N` (1–20 of each image, grouped by image),
+`--no-cut-marks` to omit the marks, `--scale X` (0.5–1.5) to adjust card size
+deliberately, `--no-open` to leave the PDF viewer closed, and `--json` for
+machine-readable output.
 
 ## Behavior
 
 - Every card is placed at the ID-1 dimensions of 85.60 × 53.98 mm, a 1.586:1
-  ratio. Portrait images rotate 90 degrees before fitting.
+  ratio. Exif orientation is corrected, then portrait images rotate 90 degrees
+  clockwise before fitting.
 - Images are center-cropped to the card ratio. The tool does not stretch them.
 - Cards fill a page grid based on the selected letter (default) or A4 page size;
-  additional cards continue on another page.
+  at scale 1 both fit 2 columns × 4 rows, and additional cards continue on
+  another page.
 - The default output is `Temp Cards.pdf` beside the first image. Existing files
   are preserved by adding a number to the new name.
 - Originals are never modified. HEIC and PNG input is converted locally with
   `/usr/bin/sips`; the PDF embeds JPEG images.
-- No network service is used.
+- The PDF opens in the default viewer unless `--no-open` is given.
+- Files over 60 MiB or JPEG images over 100 megapixels are rejected.
+- Cards and temporary derivatives stay local; no network service is used.
 
 ## Troubleshooting
-
-### The picker was cancelled
-
-No output is expected. Run the command again or select the images in Finder before
-using the BTT item.
 
 ### The printed image is blurry
 

@@ -2,7 +2,7 @@
 
 **Tools → Performance Audio → Custom conversion…** opens an editor for the
 selected Finder videos, with a file picker fallback. Performance Audio preset
-buttons and Convert Video now use this same confirmation screen.
+buttons and Convert Video use this same confirmation screen.
 
 The editor defaults to a soft dark theme and uses the available page width. On
 wide screens, files, vertically stacked preset controls and video settings occupy
@@ -71,8 +71,8 @@ Video outputs are new numbered files beside the source. The source is never
 overwritten. None retains HDR metadata and fails validation if it is lost.
 The bundled FFmpeg MOV muxer drops the Dolby Vision configuration box; the
 preservation path therefore writes MP4 with `-strict unofficial`, retaining
-Dolby Vision and using lossless ALAC for non-sharing audio. This also fixes the
-existing Jake Preferred button on Dolby Vision recordings.
+Dolby Vision and using lossless ALAC for non-sharing audio. This applies to the
+Jake Preferred button on Dolby Vision recordings too.
 
 The editor is a per-conversion loopback HTTP session, not an always-on service.
 It opens in the default browser and exits after **Close editor session** or 30

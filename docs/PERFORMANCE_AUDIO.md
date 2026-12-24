@@ -74,6 +74,7 @@ measure actual audio attenuation, not the compressor's instantaneous internal
 gain-reduction meter. Silent or unmeasurable levels are `n/a` in text and `null`
 in JSON. Reports include the exact preset settings and never overwrite existing
 reports. AAC output is measured after encoding, so its peaks may differ slightly.
+Direct CLI runs print the stored report paths.
 
 The extra analysis passes take additional time and use temporary float audio
 files, which are cleaned up after processing. Existing BTT buttons use the updated
@@ -103,10 +104,6 @@ or lossless ALAC in MP4 for Dolby Vision sources so their HDR metadata survives.
 
 For one-off settings, saved custom recipes, preset-reference markers and explicit
 video filters/None, use the [Custom conversion editor](CUSTOM_CONVERSION.md).
-
-Audio measurement reports now go to Git-ignored `build/conversion-reports/`
-instead of being written beside the movie. The conversion page links to the stored
-text/JSON reports. Direct CLI runs print their stored paths as well.
 
 ### BetterTouchTool floating menu
 
@@ -283,7 +280,7 @@ Homebrew binaries are not standalone (they depend on Homebrew libraries).
 1. AirDrop/save the original video onto your Mac. Export an **unmodified
    original** from Photos if you want to retain the camera's video encoding.
 2. Open Performance Audio and choose **Prepare audio for GarageBand**. Each video
-   gets a neighboring `filename.MOV.performance` folder. Dropping a video now
+   gets a neighboring `filename.MOV.performance` folder. Dropping a video
    selects the automatic-effects workflow described above.
 3. Import `original.wav` into GarageBand at time zero/bar 1. Apply effects without
    moving or stretching the recording.
@@ -417,8 +414,8 @@ overwrite anything there. Default names and `finish` outputs auto-number.
   during a BTT run in Downloads even though reading the source and writing the
   temporary movie succeeded. If final publication fails, the validated movie is
   retained at the `.performance-…` path printed in the log, rather than discarded.
-  Incomplete or invalid renders are still cleaned up. A failed batch now sends
-  one failure notification instead of both a completion summary and an error.
+  Incomplete or invalid renders are still cleaned up. A failed batch sends
+  one failure notification, not both a completion summary and an error.
 - Movie metadata is copied where the MOV/MP4 muxer supports it, including potentially
   location tags. Auxiliary Apple data tracks, Cinematic/depth data, subtitles,
   additional video tracks, and all proprietary Photos editing metadata are not

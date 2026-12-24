@@ -6,8 +6,8 @@ Analysis and reports stay local; there are no model downloads or uploads.
 
 ## Add the Tools button
 
-The analyzer and its local Python environment have already been installed in this
-checkout. Run this in your normal Terminal to add the BTT button:
+With the analyzer's local Python environment set up (see [setup](#cli-and-tuning)),
+run this in your normal Terminal to add the BTT button:
 
 ```sh
 /usr/bin/python3 ~/dev/scripts/macbook/bettertouchtool/install_bpm_menu.py --apply
@@ -72,7 +72,7 @@ This estimates periodicity over each window rather than averaging incompatible
 BPM readings (for example, averaging 75 and 150 into a misleading 112.5 BPM).
 The signal is decoded to temporary 22.05 kHz mono audio, then analyzed using
 [librosa's spectral-flux onset strength](https://librosa.org/doc/0.11.0/generated/librosa.onset.onset_strength.html).
-The revised tracker tests a dense 45–220 BPM grid (240 bins per octave). Each
+The tracker tests a dense 45–220 BPM grid (240 bins per octave). Each
 tempo is scored using its beat period **and the next three repetitions**, which
 helps when grouped strums make single-beat evidence weak. A dynamic-programming
 trajectory uses a squared log-tempo transition cost scaled by elapsed time. This
@@ -168,7 +168,7 @@ details, half/double controls and corresponding axis changes.
 
 ```sh
 PYTHONPATH=scripts build/bpm-venv/bin/python -m unittest discover -s tests -p test_bpm_over_time.py -v
-node --test ~/dev/scripts/macbook/tests/test_bpm_menu.cjs
+node --test ~/dev/scripts/macbook/tests/test_tools_menu_item.cjs
 ```
 
 A preview for the earlier recording was generated without changing it:
