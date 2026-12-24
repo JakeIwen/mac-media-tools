@@ -1,6 +1,5 @@
 """Run with PYTHONPATH=scripts; test public conversion storage helpers."""
 
-from dataclasses import asdict
 import json
 import os
 from pathlib import Path

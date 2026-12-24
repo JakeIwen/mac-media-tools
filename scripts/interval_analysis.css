@@ -91,10 +91,10 @@ meter { width: 160px; max-width: 45%; height: 18px; }
 .chart .chart-heading, .chart .direct-label { fill: var(--text); }
 .chart .grid { stroke: var(--border); stroke-width: 1; }
 .chart .band { fill: var(--control); }
-.chart .reference, .legend-reference { stroke: var(--reference); }
-.chart .comparison, .legend-comparison { stroke: var(--comparison); stroke-dasharray: 7 4; }
-.chart .raw, .legend-raw { stroke: var(--muted); stroke-dasharray: 3 4; }
-.chart .smoothed, .legend-smoothed { stroke: var(--reference); }
+.chart .reference { stroke: var(--reference); }
+.chart .comparison { stroke: var(--comparison); stroke-dasharray: 7 4; }
+.chart .raw { stroke: var(--muted); stroke-dasharray: 3 4; }
+.chart .smoothed { stroke: var(--reference); }
 .chart .trace { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
 .chart .bar { fill: var(--reference); }
 .chart .hit { fill: transparent; cursor: crosshair; }

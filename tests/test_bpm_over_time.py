@@ -1,7 +1,6 @@
 """Run with build/bpm-venv/bin/python -m unittest discover ..."""
 import csv
 import json
-import math
 from pathlib import Path
 import subprocess
 import sys

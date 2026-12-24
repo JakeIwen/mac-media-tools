@@ -1,5 +1,4 @@
 """The shared editor client must ship and load before either feature client."""
-import json
 from pathlib import Path
 import subprocess
 import sys
