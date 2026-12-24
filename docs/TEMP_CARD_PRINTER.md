@@ -82,7 +82,8 @@ machine-readable output.
   at scale 1 both fit 2 columns × 4 rows, and additional cards continue on
   another page.
 - The default output is `Temp Cards.pdf` beside the first image. Existing files
-  are preserved by adding a number to the new name.
+  are preserved by adding a number to the new name (`Temp Cards-2.pdf` and
+  onward).
 - Originals are never modified. HEIC and PNG input is converted locally with
   `/usr/bin/sips`; the PDF embeds JPEG images.
 - The PDF opens in the default viewer unless `--no-open` is given.
