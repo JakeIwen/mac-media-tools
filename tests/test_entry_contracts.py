@@ -1,5 +1,7 @@
-import ast
 from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 
 
@@ -15,6 +17,7 @@ STABLE_ENTRIES = (
     "temp_card_printer.py",
     "build_performance_audio_app.py",
 )
+BUILD_ONLY_MODULES = {"build_performance_audio_app", "setup_bpm_analysis"}
 
 
 class EntryContractTests(unittest.TestCase):
@@ -36,19 +39,25 @@ class EntryContractTests(unittest.TestCase):
                 matches = list(ROOT.glob(pattern))
                 self.assertTrue(matches, f"{contract}: {pattern}")
 
-    def test_stable_external_entries_exist_and_parse(self):
-        for name in STABLE_ENTRIES:
-            path = SCRIPTS / name
-            self.assertTrue(path.is_file(), name)
-            ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
-
-    def test_flat_feature_cohorts_remain_available_to_the_bundle(self):
-        expected = {
-            "conversion_settings.py", "conversion_jobs.py", "conversion_storage.py",
-            "conversion_worker.py", "conversion_reports.py", "interval_core.py",
-            "interval_result.py", "interval_takes.py", "interval_sessions.py",
-        }
-        self.assertEqual({path.name for path in SCRIPTS.iterdir()} & expected, expected)
+    def test_built_bundle_imports_every_module_from_its_own_resources(self):
+        # The builder copies an explicit allowlist, and several imports are lazy:
+        # an omitted module would otherwise fail only when its feature is used.
+        expected = {path.stem for path in SCRIPTS.glob("*.py")} - BUILD_ONLY_MODULES
+        with tempfile.TemporaryDirectory() as directory:
+            app = Path(directory) / "Performance Audio.test.app"
+            built = subprocess.run(
+                [sys.executable, "-B", str(SCRIPTS / "build_performance_audio_app.py"), "--output", str(app)],
+                capture_output=True, text=True)
+            self.assertEqual(built.returncode, 0, built.stdout + built.stderr)
+            resources = app / "Contents/Resources"
+            self.assertEqual({path.stem for path in resources.glob("*.py")}, expected)
+            imported = subprocess.run(
+                [sys.executable, "-I", "-B", "-c",
+                 "import importlib, sys; sys.path.insert(0, sys.argv[1]); "
+                 "[importlib.import_module(name) for name in sys.argv[2:]]",
+                 str(resources), *sorted(expected)],
+                cwd=directory, capture_output=True, text=True)
+            self.assertEqual(imported.returncode, 0, imported.stderr)
 
 
 if __name__ == "__main__":

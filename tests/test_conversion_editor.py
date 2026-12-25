@@ -153,16 +153,25 @@ class EditorTests(unittest.TestCase):
             self.assertFalse(server.closing)
             self.assertEqual(len(errors), 1)
 
-    def test_tool_launches_confirmation_instead_of_processing(self):
-        import argparse
-        args = argparse.Namespace(videos=[Path('/tmp/selected.mov')], preset='jake-preferred',
-                                  finder_selection=True, background=True, share=False, audio_track=0)
-        with patch.object(editor, 'main') as launch:
-            editor.launch_for_tool('audio', args)
-        self.assertIn('--mode', launch.call_args.args[0])
-        self.assertIn('audio', launch.call_args.args[0])
-        self.assertIn('--background', launch.call_args.args[0])
-        self.assertIn('/tmp/selected.mov', launch.call_args.args[0])
+    def test_finder_selection_opens_confirmation_instead_of_processing(self):
+        self.addCleanup(os.umask, os.umask(0o077))
+        source = self.root / 'selected.mov'
+        source.write_bytes(b'not processed')
+        for tool, argv, title, audio_enabled in (
+                (editor.media, ['process', str(source), '--finder-selection'], 'Performance Audio', True),
+                (editor.convert_video, [str(source), '--finder-selection'], 'Convert Video', False)):
+            with self.subTest(title=title), patch.object(editor, 'BUILD', self.root / 'build'), \
+                    patch.object(editor, 'serve') as serve:
+                tool.main(argv)
+                jobs, selection, initial, served_title, _ = serve.call_args.args
+                self.assertEqual(jobs.files, [source.resolve()])
+                self.assertEqual(selection.files, (source.resolve(),))
+                self.assertEqual((served_title, initial['audio_enabled']), (title, audio_enabled))
+                self.assertFalse(jobs.is_running())
+        with patch.object(editor, 'launch_background') as launch:
+            editor.media.main(['process', str(source), '--finder-selection', '--background'])
+        self.assertTrue(launch.call_args.args[0].background)
+        self.assertEqual(sorted(path.name for path in self.root.iterdir()), ['build', 'selected.mov'])
 
     def test_selection_origin_distinguishes_finder_picker_and_paths(self):
         from media_selection import select_media, SelectionOrigin

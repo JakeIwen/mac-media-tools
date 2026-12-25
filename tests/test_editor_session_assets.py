@@ -47,15 +47,6 @@ class EditorSessionAssetTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             resources = app / 'Contents/Resources'
             self.assertTrue((resources / 'editor-session.js').is_file())
-            stable_entries = {
-                'performance_audio.py', 'convert_video.py', 'conversion_editor.py',
-                'bpm_over_time.py', 'rhythm_practice.py', 'interval_analysis.py',
-                'temp_card_printer.py',
-            }
-            self.assertEqual(
-                {path.name for path in resources.iterdir()} & stable_entries,
-                stable_entries,
-            )
             for name, app_path in (('conversion_editor.html', '/editor.js'),
                                    ('interval_analysis.html', '/app.js')):
                 html = (resources / name).read_text()
