@@ -170,7 +170,8 @@ class EditorTests(unittest.TestCase):
                 self.assertFalse(jobs.is_running())
         with patch.object(editor, 'launch_background') as launch:
             editor.media.main(['process', str(source), '--finder-selection', '--background'])
-        self.assertTrue(launch.call_args.args[0].background)
+        detached = launch.call_args.args[0]
+        self.assertEqual((detached.background, detached.mode, detached.files), (True, 'audio', [source]))
         self.assertEqual(sorted(path.name for path in self.root.iterdir()), ['build', 'selected.mov'])
 
     def test_selection_origin_distinguishes_finder_picker_and_paths(self):
