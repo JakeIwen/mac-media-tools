@@ -458,7 +458,7 @@ def run_process(args):
             command += ["--reverb", str(args.reverb)]
         if args.ambience is not None:
             command += ["--ambience", str(args.ambience)]
-        for field in ("share", "finder_selection", "choose", "reveal", "notify"):
+        for field in ("share", "reveal", "notify"):
             if getattr(args, field):
                 command.append("--" + field.replace("_", "-"))
         command += [str(p.resolve()) for p in args.videos]
@@ -468,11 +468,7 @@ def run_process(args):
         print(f"Started. Log: {logfile}")
         return
     videos = args.videos
-    if not videos and (args.finder_selection or args.choose):
-        videos = select_videos(args.finder_selection)
     if not videos:
-        if args.finder_selection or args.choose:
-            return  # User cancelled the picker.
         raise pa.Error("Provide videos, --choose, or --finder-selection.")
     errors, completed = [], []
     for video in videos:
